@@ -475,10 +475,10 @@ fn rust_nils_estimate_ratio(
 
     // Change estimates_y to be estimates_r by dividing with _z
     let totals = (estimates_y.total(), estimates_z.total());
-    let mut ratio = totals.0 / totals.1;
+    let ratio = totals.0 / totals.1;
     let mut estimates_r = estimates_y.clone();
     for cat in estimates_r.categories.iter_mut() {
-        let cid = cat.cat_id();
+        // let cid = cat.cat_id();
         cat.get_mut().sum /= totals.1;
     }
 
