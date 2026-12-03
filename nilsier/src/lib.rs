@@ -449,7 +449,7 @@ impl<PID, CID, TID> Nils<PID, CID, TID> {
         }
 
         // De-cumulative the sizes
-        for i in 1..psu_sizes.len() {
+        for i in (1..psu_sizes.len()).rev() {
             psu_sizes[i].1 -= psu_sizes[i - 1].1;
         }
 
@@ -498,6 +498,7 @@ impl<PID, CID, TID> Nils<PID, CID, TID> {
         (self.psus, self.tracts, self.frame_area, self.estimates)
     }
     /// Returns a reference to the estimates.
+    #[must_use]
     #[inline]
     pub fn estimates(&self) -> &CategorySums<CID> { &self.estimates }
     /// Sorts the `tract_ids` and constructs tract ranges over the psus.

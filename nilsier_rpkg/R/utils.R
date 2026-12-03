@@ -245,7 +245,7 @@ prepare_categories = function(categories) {
 #' - A named list with items: \describe{
 #'   \item{tract}{the tract identifier (integer).}
 #'   \item{psu}{the PSU identifier of the smallest PSU containing the tract (integer).}
-#'   \item{auxiliaries}{the auxiliary information of the tracts (float matrix).}
+#'   \item{auxiliaries}{the auxiliary information of the tracts (float matrix, optional).}
 #' }
 #' - An unnamed list with items following the item order of the named list.
 #' - A data frame with items following the item order of the named list. Any columns after the first

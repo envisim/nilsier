@@ -170,7 +170,6 @@ impl<PID, CID> PsuData<PID, CID>
     #[inline]
     pub fn nn_size(&self) -> &NonZeroU32 { &self.nn_size }
     /// Returns an iterator over the categories of the PSU.
-    #[must_use]
     #[inline]
     pub fn categories_iter(&self) -> impl ExactSizeIterator<Item = &CID> + Clone + '_ {
         self.categories.iter()
@@ -258,7 +257,6 @@ pub struct PsuStore<PID, CID> {
 
 impl<PID, CID> PsuStore<PID, CID> {
     /// Returns a reference to a PSU by identifier.
-    #[must_use]
     #[inline]
     pub fn iter(&self) -> impl ExactSizeIterator<Item = &PsuData<PID, CID>> + Clone {
         self.psus.iter()

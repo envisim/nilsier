@@ -274,13 +274,11 @@ impl<CID, VAL> CategoryStore<CID, VAL> {
         }
     }
     /// Returns an iterator over the store.
-    #[must_use]
     #[inline]
     pub fn iter(&self) -> impl ExactSizeIterator<Item = &CategoryValue<CID, VAL>> + Clone {
         self.store.iter()
     }
     /// Returns a mutable iterator over the store.
-    #[must_use]
     #[inline]
     pub fn iter_mut(&mut self) -> impl ExactSizeIterator<Item = &mut CategoryValue<CID, VAL>> {
         self.store.iter_mut()

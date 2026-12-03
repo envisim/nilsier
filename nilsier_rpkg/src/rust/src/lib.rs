@@ -510,7 +510,7 @@ fn rust_nils_estimate_ratio(
     };
 
     let mut list = as_result_list(OwnedListSexp::new(8, true)?, &estimates_r, &covariances)?;
-    let sexp_totals = OwnedRealSexp::try_from_slice(&[totals.0, totals.1])?;
+    let sexp_totals = OwnedRealSexp::try_from_slice([totals.0, totals.1])?;
     list.set_name_and_value(7, "total_estimates", sexp_totals)?;
     list.into()
 }

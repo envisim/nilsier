@@ -265,9 +265,8 @@ impl<TID, PID, CID> TractStore<TID, PID, CID> {
     }
     /// Returns the area of a tract.
     #[inline]
-    pub fn area(&self) -> &Area { &self.tract_area }
+    pub fn area(&self) -> Area { self.tract_area }
     /// Returns an iterator over the tracts.
-    #[must_use]
     #[inline]
     pub fn iter(&self) -> impl ExactSizeIterator<Item = &Tract<TID, PID, CID>> + Clone {
         self.tracts.values()
