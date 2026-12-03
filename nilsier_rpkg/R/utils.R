@@ -8,7 +8,7 @@
 
     return(obj);
   } else if (is.list(obj)) {
-    if (is.null(names(col))) {
+    if (is.null(names(obj))) {
       # Unnamed list
       # Check length is at least minimum size
       len = length(obj);
