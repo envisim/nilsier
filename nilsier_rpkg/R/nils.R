@@ -1,7 +1,7 @@
-#' Estimate totals using the NILS hierarchical design
+#' Estimate totals
 #'
 #' @description
-#' Estimates the total of some variable surveyed under the NILS hierarchical sampling framework.
+#' Estimates the total of some variable surveyed by the NILS hierarchical sampling framework.
 #'
 #' @inheritParams prepare_psus psus
 #' @inheritParams prepare_categories
@@ -16,9 +16,9 @@
 #' `"nearest_neighbour"`.
 #'
 #' @details
-#' The function combines plot-level observations (`plot_data`), tract-level information
-#' (`tract_data`), PSU hierarchy (`psus`), and category assignments (`category_psu_map`) to estimate
-#' totals under the NILS sampling design.
+#' The function combines plot-level observations (`data`), tract-level information (`tracts`), PSU
+#' hierarchy (`psus`), and category assignments (`categories`) to estimate totals under the NILS
+#' sampling design.
 #'
 #' ## Variance estimation strategy
 #' If the `psus` were selected using a spatially balanced sampling design, the `"srs"` variance
@@ -141,7 +141,7 @@ NilsEstimate = function(
   area = 46519242.1175867,
   tract_area = 196 * 100 * pi
 ) {
-  warning("NilsEstimate() was deprecated in 0.2.0. Use nils() instead.");
+  warning("NilsEstimate() was deprecated in 0.2.0. Use nilsier() instead.");
   nilsier(psus, category_psu_map, tract_data, plot_data, area, tract_area, "srs")
 }
 
@@ -158,12 +158,12 @@ NilsEstimateBalanced = \(
   tract_area = 196 * 100 * pi,
   size_of_neighbourhood = 4L
 ) {
-  warning("NilsEstimateBalanced() was deprecated in 0.2.0. Use nils() instead.");
+  warning("NilsEstimateBalanced() was deprecated in 0.2.0. Use nilsier() instead.");
   tracts = as.matrix(tract_data);
   tracts = list(
     tract       = tracts[, 1],
     psu         = tracts[, 2],
     auxiliaries = auxiliaries
   );
-  nils(psus, category_psu_map, tracts, plot_data, area, tract_area, "nearest_neighbour")
+  nilsier(psus, category_psu_map, tracts, plot_data, area, tract_area, "nearest_neighbour")
 }
