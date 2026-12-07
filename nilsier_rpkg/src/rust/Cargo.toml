@@ -19,8 +19,8 @@ nilsier = {version="*", path="../../../nilsier"}
 envisim_utils = {version="0.8.0", default-features=false}
 num-traits = "0.2.19"
 rustc-hash = "2.1.1"
-savvy = "0.9.2"
-savvy-ffi = "0.9.2"
+savvy = "0.11.0"
+savvy-ffi = "0.11.0"
 thiserror = "2.0.18"
 
 [lints.clippy]
