@@ -35,10 +35,7 @@ build-wrappers:
 
 # Construct vendoring
 vendor: clean-all
-  cd {{pkg}} && \
-  Rscript dev/vendoring.R \
-  Rscript dev/vendor-authors.R -m {{manifest}} -o ./inst --verbose \
-  Rscript dev/vendor-license-note.R
+  Rscript {{pkg}}/dev/vendor.R -p {{pkg}} --verbose
 
 # Generate documentation
 document: build-wrappers vendor
