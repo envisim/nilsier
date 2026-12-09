@@ -12,7 +12,8 @@ PKG_LIBS = -L$(LIBDIR) -l$(RUST_LIBNAME) \
 	-ladvapi32 \
 	-luserenv \
 	-lbcrypt \
-	-lntdll
+	-lntdll \
+	-lsynchronization
 
 CARGO_BUILD_ARGS = --lib \
 	--profile="$(PROFILE)" \
